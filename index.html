@@ -12,272 +12,397 @@
 <meta property="og:image" content="assets/logo-512.png">
 <style>
   :root {
+    --ink: #1c2b33;
+    --ink-soft: #465a69;
+    --bg: #ffffff;
+    --tint: #f1f4f7;
+    --line: #dde3e8;
     --brand: #1e3a8a;
-    --brand-strong: #172c6b;
+    --brand-bright: #2f5bd3;
     --accent: #fbbf24;
-    --bg: #f4f6f8;
-    --surface: #ffffff;
-    --border: #d7dce1;
-    --text: #1f2933;
-    --muted: #52606d;
-    --on-brand: #ffffff;
-    --link: #1e40af;
-    --code-bg: #e8ecf2;
+    --code-bg: #e4e9ef;
+    --radius-xl: 28px;
+    --radius-lg: 20px;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --brand: #3b5bcc;
-      --brand-strong: #4d6be0;
-      --bg: #12161c;
-      --surface: #1b2129;
-      --border: #2f3843;
-      --text: #e6eaef;
-      --muted: #a3afbd;
-      --link: #93b4ff;
-      --code-bg: #262e38;
+    :root {
+      --ink: #e9eef2;
+      --ink-soft: #a9b6c1;
+      --bg: #0f1419;
+      --tint: #182028;
+      --line: #27323c;
+      --brand-bright: #6d8ff0;
+      --code-bg: #222c36;
     }
   }
-  :root[data-theme="dark"] {
-    --brand: #3b5bcc;
-    --brand-strong: #4d6be0;
-    --bg: #12161c;
-    --surface: #1b2129;
-    --border: #2f3843;
-    --text: #e6eaef;
-    --muted: #a3afbd;
-    --link: #93b4ff;
-    --code-bg: #262e38;
-  }
-
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--link); }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  a { color: var(--brand-bright); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
-  header.hero {
-    background: #1e3a8a;
-    color: #ffffff;
-    padding: 40px 0 48px;
+  /* Top bar */
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--line);
   }
-  .brand { display: flex; align-items: center; gap: 14px; }
-  .brand img { width: 56px; height: 56px; }
-  .brand h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
-  .brand p { margin: 2px 0 0; color: #c7d2fe; font-size: 0.95rem; }
-  .tagline { font-size: 1.2rem; max-width: 36em; margin: 24px 0 28px; }
+  .bar .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 1.1rem; color: var(--ink); }
+  .logo svg { width: 30px; height: 30px; }
+  .bar nav { display: flex; gap: 26px; margin-left: auto; }
+  .bar nav a { text-decoration: none; font-size: 0.95rem; color: var(--ink-soft); }
+  .bar nav a:hover { color: var(--ink); }
 
-  .download {
-    display: inline-flex; flex-direction: column; gap: 2px;
-    background: var(--accent); color: #1f2933;
-    text-decoration: none; font-weight: 700;
-    padding: 14px 24px; border-radius: 10px;
-    font-size: 1.15rem;
+  /* Buttons */
+  .pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 12px 26px; border-radius: 999px; font-weight: 600; font-size: 0.98rem;
+    text-decoration: none; border: 2px solid transparent; transition: background .15s, color .15s;
   }
-  .download:hover, .download:focus-visible { background: #fcd34d; }
-  .download:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
-  .download small { font-weight: 400; font-size: 0.9rem; }
-  .downloads { display: inline-flex; flex-direction: column; gap: 12px; max-width: 100%; }
-  .download.update {
-    background: transparent; color: #ffffff;
-    border: 2px solid var(--accent); padding: 12px 22px;
-  }
-  .download.update:hover, .download.update:focus-visible { background: rgba(251, 191, 36, 0.18); }
-  .hero .meta { margin: 14px 0 0; color: #c7d2fe; font-size: 0.95rem; }
+  .pill.primary { background: var(--brand-bright); color: #fff; }
+  .pill.primary:hover { background: var(--brand); }
+  .bar .pill { padding: 8px 18px; font-size: 0.9rem; }
 
-  main { padding: 32px 0 16px; }
-  section {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px 24px;
-    margin-bottom: 20px;
+  .dl {
+    display: inline-flex; flex-direction: column; gap: 2px; text-decoration: none;
+    padding: 16px 30px; border-radius: 26px; font-weight: 700; font-size: 1.12rem;
+    border: 2px solid transparent; transition: background .15s;
   }
-  h2 { margin: 0 0 10px; font-size: 1.3rem; }
-  ul, ol { padding-left: 1.3em; margin: 8px 0; }
-  li { margin: 4px 0; }
+  .dl small { font-weight: 400; font-size: .88rem; }
+  .dl.main { background: var(--accent); color: #1c2b33; }
+  .dl.main:hover { background: #fcd34d; }
+  .dl.update { border-color: rgba(255,255,255,.75); color: #fff; }
+  .dl.update:hover { background: rgba(255,255,255,.12); }
+
+  /* Hero */
+  .hero { padding: 24px 0 0; }
+  .hero-card {
+    position: relative; overflow: hidden; border-radius: var(--radius-xl);
+    padding: 64px 56px; color: #fff;
+    display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center;
+    background:
+      radial-gradient(800px 480px at 88% 0%, rgba(251,191,36,.5), transparent 60%),
+      radial-gradient(700px 600px at 0% 100%, rgba(47,91,211,.9), transparent 65%),
+      linear-gradient(135deg, #0d1b4d 0%, #1e3a8a 55%, #3b2a8a 100%);
+  }
+  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; font-weight: 600; opacity: .85; margin: 0 0 14px; }
+  .hero h1 { margin: 0; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.02; letter-spacing: -0.025em; }
+  .hero .lead { font-size: 1.25rem; margin: 18px 0 30px; color: #e3e9ff; max-width: 32em; }
+  .downloads { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero .meta { margin: 18px 0 0; color: #c7d2fe; font-size: .95rem; }
+  .hero-logo { width: 220px; height: 220px; filter: drop-shadow(0 28px 44px rgba(0,0,0,.4)); }
+
+  /* Sections */
+  section.block { padding: 88px 0 0; }
+  .head { max-width: 760px; margin-bottom: 30px; }
+  .head h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 12px; }
+  .head p { font-size: 1.12rem; color: var(--ink-soft); margin: 0; }
+
+  .steps { list-style: none; counter-reset: step; padding: 0; margin: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .steps li { counter-increment: step; background: var(--tint); border-radius: var(--radius-lg); padding: 28px 24px; }
+  .steps li::before {
+    content: counter(step); display: grid; place-items: center;
+    width: 40px; height: 40px; border-radius: 50%; margin-bottom: 16px;
+    background: var(--brand-bright); color: #fff; font-weight: 700;
+  }
+  .steps.five { grid-template-columns: repeat(5, 1fr); }
+
   .note {
-    border-left: 4px solid var(--accent);
-    background: var(--code-bg);
-    padding: 10px 14px; border-radius: 6px; margin: 12px 0 0;
+    margin: 20px 0 0; padding: 18px 22px; border-radius: 16px;
+    background: color-mix(in srgb, var(--accent) 18%, var(--bg));
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
   }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { background: var(--tint); border-radius: var(--radius-lg); padding: 32px 30px; }
+  .card h3 { margin: 0 0 12px; font-size: 1.45rem; letter-spacing: -0.01em; }
+  .card p { margin: 0 0 10px; }
+  .card ul { margin: 0; padding-left: 1.2em; }
+  .card li { margin: 6px 0; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feature { background: var(--tint); border-radius: var(--radius-lg); padding: 28px 26px; }
+  .feature h3 { margin: 0 0 8px; font-size: 1.15rem; letter-spacing: -0.01em; }
+  .feature p { margin: 0; color: var(--ink-soft); }
+  .feature .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); margin-bottom: 16px; }
+
+  .panel { background: var(--tint); border-radius: var(--radius-xl); padding: 40px; }
+  .panel p { margin: 0 0 14px; }
+  .panel .steps { margin: 22px 0; }
+  .panel .steps li { background: var(--bg); }
+
   code {
     background: var(--code-bg); padding: 1px 6px; border-radius: 4px;
-    font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.9em;
-    overflow-wrap: anywhere;
+    font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.88em; overflow-wrap: anywhere;
   }
-  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-  th, td { text-align: left; padding: 8px 6px; border-top: 1px solid var(--border); vertical-align: top; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; margin-top: 14px; }
+  th, td { text-align: left; padding: 14px 8px; border-top: 1px solid var(--line); vertical-align: top; }
   th { width: 34%; font-weight: 600; }
-  .muted { color: var(--muted); }
+  .muted { color: var(--ink-soft); }
 
-  footer { padding: 8px 0 40px; color: var(--muted); font-size: 0.9rem; }
+  .contact {
+    border-radius: var(--radius-xl); padding: 64px 56px; text-align: center;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1c2b33;
+  }
+  .contact h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); letter-spacing: -0.02em; margin: 0 0 12px; line-height: 1.1; }
+  .contact p { font-size: 1.12rem; margin: 0 auto 28px; max-width: 36em; }
+  .contact .pill { background: #1c2b33; color: #fff; }
+  .contact .pill:hover { background: #000; }
+  .contact .pill + .pill { margin: 10px 0 0 10px; background: transparent; color: #1c2b33; border-color: #1c2b33; }
+  .contact .pill + .pill:hover { background: rgba(28,43,51,.1); }
 
-  @media (max-width: 560px) {
-    .brand h1 { font-size: 1.5rem; }
-    .tagline { font-size: 1.05rem; }
-    .downloads { display: flex; }
-    .download { display: flex; text-align: center; }
-    section { padding: 16px; }
+  footer { margin-top: 96px; background: var(--tint); padding: 56px 0 40px; font-size: .92rem; color: var(--ink-soft); }
+  .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+  footer h4 { margin: 0 0 12px; color: var(--ink); font-size: .95rem; }
+  footer ul { list-style: none; margin: 0; padding: 0; }
+  footer li { margin: 6px 0; }
+  footer a { text-decoration: none; color: inherit; }
+  footer a:hover { text-decoration: underline; color: var(--ink); }
+  .legal { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 20px; }
+
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  @media (max-width: 1000px) {
+    .steps, .steps.five { grid-template-columns: 1fr 1fr; }
+    .features { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .hero-card { grid-template-columns: 1fr; }
+    .hero-logo { display: none; }
+    .grid2 { grid-template-columns: 1fr; }
+    .cols { grid-template-columns: 1fr 1fr; }
+    .cols > :first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    .bar nav { display: none; }
+    .bar .pill { margin-left: auto; }
+    .hero-card { padding: 36px 24px; border-radius: 22px; }
+    .downloads { flex-direction: column; }
+    .dl { text-align: center; }
+    .steps, .steps.five, .features { grid-template-columns: 1fr; }
+    section.block { padding-top: 60px; }
+    .panel, .card { padding: 24px 20px; }
+    .contact { padding: 44px 24px; }
     th, td { display: block; width: 100%; padding: 4px 0; }
-    td { border-top: 0; padding-bottom: 10px; }
+    th { padding-top: 12px; }
+    td { border-top: 0; padding-bottom: 12px; }
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
+<header class="bar">
   <div class="wrap">
-    <div class="brand">
-      <img src="assets/logo.svg" alt="" width="56" height="56">
-      <div>
-        <h1>Effixam Pro</h1>
-        <p>by Ruach Innovations</p>
-      </div>
-    </div>
-    <p class="tagline">Examinations, marks, result sheets and report cards for secondary
-      schools, on the school's own computer, without the internet.</p>
-    <div class="downloads">
-      <a class="download" href="https://github.com/effixam/effixam.github.io/releases/download/v2026.12/EffixamPro-2026.12.zip">
-        Download Effixam Pro D+
-        <small>Version 2026.12. ZIP file, 50 MB: the setup program and the user manual</small>
-      </a>
-      <a class="download update" href="https://github.com/effixam/effixam.github.io/releases/download/v2026.12/EffixamPro-Update-2026.12.zip">
-        Download the update
-        <small>Already using Effixam Pro? ZIP file, 50 MB: the update file and the user manual</small>
-      </a>
-    </div>
-    <p class="meta">For Windows 10 and Windows 11 (64-bit). Released 1 December 2026.</p>
+    <a class="logo" href="https://ruachinnovation.com/" aria-label="Ruach Innovations, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1e3a8a"/><circle cx="21" cy="11" r="5" fill="#fbbf24"/><path d="M8 24V9h6.5a4.5 4.5 0 0 1 0 9H8m6-.2L19 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Ruach Innovations
+    </a>
+    <nav aria-label="Sections">
+      <a href="#installing">Installing</a>
+      <a href="#prices">Prices</a>
+      <a href="#updating">Updating</a>
+      <a href="#help">Help</a>
+    </nav>
+    <a class="pill primary" href="https://github.com/effixam/effixam.github.io/releases/download/v2026.12/EffixamPro-2026.12.zip">Download</a>
   </div>
 </header>
 
-<main class="wrap">
-
-  <section>
-    <h2>Installing</h2>
-    <ol>
-      <li>Download the ZIP file above (<strong>Download Effixam Pro D+</strong>).</li>
-      <li>Right-click the downloaded file, choose <strong>Properties</strong>, tick
-        <strong>Unblock</strong> and press <strong>OK</strong>. This stops Windows warning
-        about the setup program later.</li>
-      <li>Right-click the file again and choose <strong>Extract All...</strong>. Open the
-        folder it makes.</li>
-      <li>Read <strong>Effixam Pro D+ User Manual.pdf</strong>, chapter 2, "Installing and
-        activating", then double-click <strong>EffixamPro-Setup-2026.12.exe</strong> and
-        follow it.</li>
-    </ol>
-    <p class="note">If Windows shows <strong>Windows protected your PC</strong>, choose
-      <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <div>
+          <p class="eyebrow">by Ruach Innovations</p>
+          <h1>Effixam Pro</h1>
+          <p class="lead">Examinations, marks, result sheets and report cards for secondary
+            schools, on the school's own computer, without the internet.</p>
+          <div class="downloads">
+            <a class="dl main" href="https://github.com/effixam/effixam.github.io/releases/download/v2026.12/EffixamPro-2026.12.zip">
+              Download Effixam Pro D+
+              <small>Version 2026.12. ZIP file, 50 MB: the setup program and the user manual</small>
+            </a>
+            <a class="dl update" href="https://github.com/effixam/effixam.github.io/releases/download/v2026.12/EffixamPro-Update-2026.12.zip">
+              Download the update
+              <small>Already using Effixam Pro? ZIP file, 50 MB: the update file and the user manual</small>
+            </a>
+          </div>
+          <p class="meta">For Windows 10 and Windows 11 (64-bit). Released 1 December 2026.</p>
+        </div>
+        <img class="hero-logo" src="assets/logo.svg" alt="" width="220" height="220">
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>What you need</h2>
-    <ul>
-      <li>A computer with <strong>Windows 10 or Windows 11</strong> (64-bit), a screen of at
-        least 1366 &times; 768, and about 300 MB of free disk space.</li>
-      <li>The school's <strong>licence file</strong> (it ends in <code>.efxl</code>) and the
-        <strong>activation PIN</strong>, both from Effixam Pro. For a school's own licence, the
-        PIN is given only to the Examination Officer named in the licence, and never sent with
-        the licence file.</li>
-    </ul>
-    <p class="note">No licence yet? Contact Effixam Pro on
-      <a href="https://wa.me/265882198202">WhatsApp: +265 882 198 202</a>, or by email at
-      <a href="mailto:support@ruachinnovation.com">support@ruachinnovation.com</a>.</p>
+  <section class="block" id="installing">
+    <div class="wrap">
+      <div class="head"><h2>Installing</h2></div>
+      <ol class="steps">
+        <li>Download the ZIP file above (<strong>Download Effixam Pro D+</strong>).</li>
+        <li>Right-click the downloaded file, choose <strong>Properties</strong>, tick
+          <strong>Unblock</strong> and press <strong>OK</strong>. This stops Windows warning
+          about the setup program later.</li>
+        <li>Right-click the file again and choose <strong>Extract All...</strong>. Open the
+          folder it makes.</li>
+        <li>Read <strong>Effixam Pro D+ User Manual.pdf</strong>, chapter 2, "Installing and
+          activating", then double-click <strong>EffixamPro-Setup-2026.12.exe</strong> and
+          follow it.</li>
+      </ol>
+      <p class="note">If Windows shows <strong>Windows protected your PC</strong>, choose
+        <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+    </div>
   </section>
 
-  <section>
-    <h2>Prices and how to pay</h2>
-    <p>A school pays for each student, per term or per year. The prices, how Effixam Pro
-      works out the bill (<strong>Licence &gt; Make a bill...</strong>) and how to pay are in
-      <a href="downloads/Effixam-Pro-prices-and-payment.pdf">Effixam Pro prices and payment
-      (PDF)</a>.</p>
+  <section class="block" id="prices">
+    <div class="wrap">
+      <div class="grid2">
+        <div class="card">
+          <h3>What you need</h3>
+          <ul>
+            <li>A computer with <strong>Windows 10 or Windows 11</strong> (64-bit), a screen of at
+              least 1366 &times; 768, and about 300 MB of free disk space.</li>
+            <li>The school's <strong>licence file</strong> (it ends in <code>.efxl</code>) and the
+              <strong>activation PIN</strong>, both from Effixam Pro. For a school's own licence, the
+              PIN is given only to the Examination Officer named in the licence, and never sent with
+              the licence file.</li>
+          </ul>
+          <p class="note">No licence yet? Contact Effixam Pro on
+            <a href="https://wa.me/265882198202">WhatsApp: +265 882 198 202</a>, or by email at
+            <a href="mailto:support@ruachinnovation.com">support@ruachinnovation.com</a>.</p>
+        </div>
+        <div class="card">
+          <h3>Prices and how to pay</h3>
+          <p>A school pays for each student, per term or per year. The prices, how Effixam Pro
+            works out the bill (<strong>Licence &gt; Make a bill...</strong>) and how to pay are in
+            <a href="downloads/Effixam-Pro-prices-and-payment.pdf">Effixam Pro prices and payment
+            (PDF)</a>.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>What Effixam Pro does</h2>
-    <ul>
-      <li><strong>No internet needed:</strong> everything works on the school's own computer,
-        and nothing is sent over the internet.</li>
-      <li><strong>No worries about power cuts:</strong> Effixam Pro saves every entry as you
-        type it, so a power cut loses nothing already typed.</li>
-      <li><strong>Compliance with Ministry and MANEB standards:</strong> End of Term exams, with
-        Mid Term exams and tests as continuous assessment, weighted by the Ministry's rule.
-        MANEB JCE grading for Forms 1&ndash;2 and MSCE grading for Forms 3&ndash;4.</li>
-      <li><strong>Setting up the school:</strong> staff, classes and subjects, teachers, and
-        students, one at a time or many at once from the school's Excel list.</li>
-      <li><strong>Entering marks three ways:</strong> on the computer, on Excel mark sheets, or
-        from phones over the school's own Wi-Fi or hotspot.</li>
-      <li><strong>Result Sheets</strong> for every class and Form, with positions and
-        grades.</li>
-      <li><strong>Filling in the Excel templates</strong> that Division, District and Cluster
-        offices send, without copying marks by hand.</li>
-      <li><strong>Report cards for every exam set and every term:</strong> remarks from the
-        Form Teacher and the Head Teacher, approved by the Head Teacher, then printed.</li>
-      <li><strong>Safe and private:</strong> each person sees only what their role allows,
-        important actions are recorded, and backups are protected with a password.</li>
-    </ul>
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="head"><h2>What Effixam Pro does</h2></div>
+      <div class="features">
+        <div class="feature"><div class="dot"></div><h3>No internet needed</h3>
+          <p>Everything works on the school's own computer, and nothing is sent over the internet.</p></div>
+        <div class="feature"><div class="dot"></div><h3>No worries about power cuts</h3>
+          <p>Effixam Pro saves every entry as you type it, so a power cut loses nothing already typed.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Compliance with Ministry and MANEB standards</h3>
+          <p>End of Term exams, with Mid Term exams and tests as continuous assessment, weighted by
+            the Ministry's rule. MANEB JCE grading for Forms 1&ndash;2 and MSCE grading for Forms 3&ndash;4.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Setting up the school</h3>
+          <p>Staff, classes and subjects, teachers, and students, one at a time or many at once from
+            the school's Excel list.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Entering marks three ways</h3>
+          <p>On the computer, on Excel mark sheets, or from phones over the school's own Wi-Fi or hotspot.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Result Sheets</h3>
+          <p>For every class and Form, with positions and grades.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Filling in the Excel templates</h3>
+          <p>That Division, District and Cluster offices send, without copying marks by hand.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Report cards for every exam set and every term</h3>
+          <p>Remarks from the Form Teacher and the Head Teacher, approved by the Head Teacher, then printed.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Safe and private</h3>
+          <p>Each person sees only what their role allows, important actions are recorded, and
+            backups are protected with a password.</p></div>
+      </div>
+    </div>
   </section>
 
-  <section id="updating">
-    <h2>Already using Effixam Pro? Updating</h2>
-    <p>Updates are free, and the school's data stays as it is. Download the update ZIP above
-      (<strong>Download the update</strong>). The Examination Officer installs it, on the
-      main computer first.</p>
-    <p class="note"><strong>Back up the school's data first.</strong> Effixam Pro 2026.11.0
-      does not offer a backup as it updates: choose <strong>Data &gt; Back up now...</strong>
-      and save the backup to a USB stick.</p>
-    <ol>
-      <li>Right-click the downloaded file and choose <strong>Extract All...</strong>. Open the
-        folder it makes.</li>
-      <li>Sign in to Effixam Pro as the <strong>Examination Officer</strong>.</li>
-      <li>Choose <strong>Help &gt; Install update...</strong> and choose
-        <strong>EffixamPro-2026.12.efxu</strong>.</li>
-      <li>Effixam Pro checks the file, then shows the new version, its date and what is new.
-        Press <strong>Install and close Effixam Pro</strong>. Everyone's work is saved, and
-        everyone on this computer is signed out.</li>
-      <li>Wait a few minutes while it installs. Effixam Pro then opens again by itself. Sign
-        in: <strong>What's new</strong> appears, and <strong>Help &gt; About</strong> shows
-        2026.12.</li>
-    </ol>
-    <p>Then update the school's other computers, if it has any. The Examination Officer does
-      not sign in on those, so close Effixam Pro there and run the setup program instead
-      (<strong>Download Effixam Pro D+</strong>, as in Installing); the data on that computer
-      is kept. Chapter 17 of the user manual, "Updating Effixam Pro", has the details.</p>
+  <section class="block" id="updating">
+    <div class="wrap">
+      <div class="head"><h2>Already using Effixam Pro? Updating</h2>
+        <p>Updates are free, and the school's data stays as it is. Download the update ZIP above
+          (<strong>Download the update</strong>). The Examination Officer installs it, on the
+          main computer first.</p></div>
+      <div class="panel">
+        <p class="note" style="margin-top:0"><strong>Back up the school's data first.</strong> Effixam Pro 2026.11.0
+          does not offer a backup as it updates: choose <strong>Data &gt; Back up now...</strong>
+          and save the backup to a USB stick.</p>
+        <ol class="steps five">
+          <li>Right-click the downloaded file and choose <strong>Extract All...</strong>. Open the
+            folder it makes.</li>
+          <li>Sign in to Effixam Pro as the <strong>Examination Officer</strong>.</li>
+          <li>Choose <strong>Help &gt; Install update...</strong> and choose
+            <strong>EffixamPro-2026.12.efxu</strong>.</li>
+          <li>Effixam Pro checks the file, then shows the new version, its date and what is new.
+            Press <strong>Install and close Effixam Pro</strong>. Everyone's work is saved, and
+            everyone on this computer is signed out.</li>
+          <li>Wait a few minutes while it installs. Effixam Pro then opens again by itself. Sign
+            in: <strong>What's new</strong> appears, and <strong>Help &gt; About</strong> shows
+            2026.12.</li>
+        </ol>
+        <p style="margin:0">Then update the school's other computers, if it has any. The Examination Officer does
+          not sign in on those, so close Effixam Pro there and run the setup program instead
+          (<strong>Download Effixam Pro D+</strong>, as in Installing); the data on that computer
+          is kept. Chapter 17 of the user manual, "Updating Effixam Pro", has the details.</p>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>Checking the download</h2>
-    <p class="muted">Optional. To be sure the file is the real one and arrived complete, open
-      PowerShell in the folder with the file and run <code>Get-FileHash</code> with the
-      file's name, for example <code>Get-FileHash EffixamPro-2026.12.zip</code>. The result
-      must match:</p>
-    <table>
-      <tr><th>EffixamPro-2026.12.zip<br><span class="muted">49,764,298 bytes</span></th>
-        <td><code>770a4dda311c528a36f527e67266a78016550c5c203caf35d941d8a690e4af4f</code></td></tr>
-      <tr><th>EffixamPro-Setup-2026.12.exe<br><span class="muted">inside the ZIP, 44,546,829 bytes</span></th>
-        <td><code>b6ddceb213a27a183e9af6ba3498fda832b1317506db599f8ed876c3d8146ce8</code></td></tr>
-      <tr><th>EffixamPro-Update-2026.12.zip<br><span class="muted">49,767,668 bytes</span></th>
-        <td><code>6d85009cf9338f138c60e16d980ae0bcafeb59f418c176301127de9382f5d0f1</code></td></tr>
-      <tr><th>EffixamPro-2026.12.efxu<br><span class="muted">inside the update ZIP, 44,554,104 bytes</span></th>
-        <td><code>039818c7f01c70291bf3bf65fe7902405758915c2fdc5cd43093dae0388a2fbf</code></td></tr>
-    </table>
+  <section class="block" id="checking">
+    <div class="wrap">
+      <div class="head"><h2>Checking the download</h2>
+        <p>Optional. To be sure the file is the real one and arrived complete, open
+          PowerShell in the folder with the file and run <code>Get-FileHash</code> with the
+          file's name, for example <code>Get-FileHash EffixamPro-2026.12.zip</code>. The result
+          must match:</p></div>
+      <table>
+        <tr><th>EffixamPro-2026.12.zip<br><span class="muted">49,764,298 bytes</span></th>
+          <td><code>770a4dda311c528a36f527e67266a78016550c5c203caf35d941d8a690e4af4f</code></td></tr>
+        <tr><th>EffixamPro-Setup-2026.12.exe<br><span class="muted">inside the ZIP, 44,546,829 bytes</span></th>
+          <td><code>b6ddceb213a27a183e9af6ba3498fda832b1317506db599f8ed876c3d8146ce8</code></td></tr>
+        <tr><th>EffixamPro-Update-2026.12.zip<br><span class="muted">49,767,668 bytes</span></th>
+          <td><code>6d85009cf9338f138c60e16d980ae0bcafeb59f418c176301127de9382f5d0f1</code></td></tr>
+        <tr><th>EffixamPro-2026.12.efxu<br><span class="muted">inside the update ZIP, 44,554,104 bytes</span></th>
+          <td><code>039818c7f01c70291bf3bf65fe7902405758915c2fdc5cd43093dae0388a2fbf</code></td></tr>
+      </table>
+    </div>
   </section>
 
-  <section>
-    <h2>Help</h2>
-    <p>Contact Effixam Pro support on
-      <a href="https://wa.me/265882198202">WhatsApp: +265 882 198 202</a>, or by email at
-      <a href="mailto:support@ruachinnovation.com">support@ruachinnovation.com</a>. Have your school's
-      name and ID ready, and the version of Effixam Pro (Help &gt; About).</p>
+  <section class="block" id="help">
+    <div class="wrap">
+      <div class="contact">
+        <h2>Help</h2>
+        <p>Contact Effixam Pro support on WhatsApp: +265 882 198 202, or by email at
+          support@ruachinnovation.com. Have your school's
+          name and ID ready, and the version of Effixam Pro (Help &gt; About).</p>
+        <a class="pill" href="https://wa.me/265882198202">WhatsApp: +265 882 198 202</a>
+        <a class="pill" href="mailto:support@ruachinnovation.com">Email support@ruachinnovation.com</a>
+      </div>
+    </div>
   </section>
-
 </main>
 
-<footer class="wrap">
-  &copy; 2026 Ruach Innovations. Effixam Pro is a product of Ruach Innovations.
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Ruach Innovations</h4>
+        <p style="margin:0;max-width:26em">We build apps that solve everyday problems.</p>
+      </div>
+      <div>
+        <h4>Apps</h4>
+        <ul><li><a href="./">Effixam Pro</a></li>
+          <li>Effixam Hive</li>
+          <li>Effixam Companion</li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li><a href="https://wa.me/265882198202">WhatsApp: +265 882 198 202</a></li>
+          <li><a href="mailto:support@ruachinnovation.com">support@ruachinnovation.com</a></li></ul>
+      </div>
+    </div>
+    <div class="legal">&copy; 2026 Ruach Innovations. Effixam Pro is a product of Ruach Innovations.</div>
+  </div>
 </footer>
 
 </body>
