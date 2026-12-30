@@ -195,6 +195,20 @@
     th { padding-top: 12px; }
     td { border-top: 0; padding-bottom: 12px; }
   }
+
+  .apps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .app { background: var(--tint); border-radius: var(--radius-lg); padding: 30px 28px;
+    display: flex; flex-direction: column; }
+  .app img { width: 64px; height: 64px; margin-bottom: 14px; }
+  .app h3 { margin: 0 0 4px; font-size: 1.45rem; letter-spacing: -0.01em; }
+  .app .for { margin: 0 0 12px; color: var(--ink-soft); font-weight: 600; font-size: .95rem; }
+  .app p { margin: 0 0 16px; }
+  .app .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+  .pill.outline { border-color: var(--brand-bright); color: var(--brand-bright); }
+  .pill.outline:hover { background: color-mix(in srgb, var(--brand-bright) 10%, transparent); }
+  .steps.three { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .apps { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .steps.three { grid-template-columns: 1fr; } .app .pill { width: 100%; } }
 </style>
 </head>
 <body>
@@ -206,12 +220,13 @@
       Ruach Innovations
     </a>
     <nav aria-label="Sections">
+      <a href="#apps">The apps</a>
       <a href="#installing">Installing</a>
       <a href="#prices">Prices</a>
       <a href="#updating">Updating</a>
       <a href="#help">Help</a>
     </nav>
-    <a class="pill primary" href="https://github.com/effixam/effixam.github.io/releases/download/v2026.12/EffixamPro-2026.12.zip">Download</a>
+    <a class="pill primary" href="https://github.com/effixam/effixam.github.io/releases/download/v2027.01/EffixamPro-2027.01.zip">Download</a>
   </div>
 </header>
 
@@ -225,38 +240,107 @@
           <p class="lead">Examinations, marks, result sheets and report cards for secondary
             schools, on the school's own computer, without the internet.</p>
           <div class="downloads">
-            <a class="dl main" href="https://github.com/effixam/effixam.github.io/releases/download/v2026.12/EffixamPro-2026.12.zip">
-              Download Effixam Pro D+
-              <small>Version 2026.12. ZIP file, 50 MB: the setup program and the user manual</small>
+            <a class="dl main" href="https://github.com/effixam/effixam.github.io/releases/download/v2027.01/EffixamPro-2027.01.zip">
+              Download Effixam Pro Jenga
+              <small>Version 2027.01. ZIP file, 55 MB: the setup program and the user manual</small>
             </a>
-            <a class="dl update" href="https://github.com/effixam/effixam.github.io/releases/download/v2026.12/EffixamPro-Update-2026.12.zip">
+            <a class="dl update" href="https://github.com/effixam/effixam.github.io/releases/download/v2027.01/EffixamPro-Update-2027.01.zip">
               Download the update
-              <small>Already using Effixam Pro? ZIP file, 50 MB: the update file and the user manual</small>
+              <small>Already using Effixam Pro? ZIP file, 55 MB: the update file and the user manual</small>
             </a>
           </div>
-          <p class="meta">For Windows 10 and Windows 11 (64-bit). Released 1 December 2026.</p>
+          <p class="meta">For Windows 10 and Windows 11 (64-bit). Released 1 January 2027.
+            The Effixam Hive, the Effixam Companion and Effixam Family are <a href="#apps">below</a>.</p>
         </div>
         <img class="hero-logo" src="assets/logo.svg" alt="" width="220" height="220">
       </div>
     </div>
   </section>
 
+  <section class="block" id="apps">
+    <div class="wrap">
+      <div class="head"><h2>The Effixam apps</h2>
+        <p>Four apps that work together. Each user manual can also be downloaded on its own.</p></div>
+      <div class="apps">
+        <article class="app">
+          <img src="assets/logo.svg" alt="" width="64" height="64">
+          <h3>Effixam Pro</h3>
+          <p class="for">For secondary schools. Windows 10 and 11.</p>
+          <p>The school's examinations, marks, result sheets and report cards, with its
+            licence. Everything else on this page works with it.</p>
+          <div class="actions">
+            <a class="pill primary" href="https://github.com/effixam/effixam.github.io/releases/download/v2027.01/EffixamPro-2027.01.zip">Download (ZIP, 55 MB)</a>
+            <a class="pill outline" href="https://github.com/effixam/effixam.github.io/releases/download/v2027.01/EffixamPro-Update-2027.01.zip">The update (ZIP, 55 MB)</a>
+            <a class="pill outline" href="https://github.com/effixam/effixam.github.io/releases/download/v2027.01/Effixam-Pro-Jenga-User-Manual.pdf">User manual (PDF, 11 MB)</a>
+          </div>
+        </article>
+        <article class="app">
+          <img src="assets/hive.svg" alt="" width="64" height="64">
+          <h3>Effixam Hive</h3>
+          <p class="for">For education offices, committees and secondary schools. Windows 10 and 11. Free.</p>
+          <p>Asks schools for a term's results, receives the sealed files their Effixam Pro
+            sends, reads the Excel templates of schools not on Effixam Pro, and compares
+            the schools Form by Form. A secondary school can have its own Hive too.</p>
+          <div class="actions">
+            <a class="pill primary" href="https://github.com/effixam/effixam.github.io/releases/download/v2027.01/EffixamHive-2027.01.zip">Download (ZIP, 39 MB)</a>
+            <a class="pill outline" href="https://github.com/effixam/effixam.github.io/releases/download/v2027.01/Effixam-Hive-User-Manual.pdf">User manual (PDF, 1.9 MB)</a>
+          </div>
+        </article>
+        <article class="app">
+          <img src="assets/logo.svg" alt="" width="64" height="64">
+          <h3>Effixam Companion</h3>
+          <p class="for">For teachers. Android phones. Free.</p>
+          <p>Subject Teachers, Form Teachers, the Headteacher and the Examination Officer enter
+            marks and remarks, approve, take the register and read messages on their own phones,
+            without a connection, and exchange with the school's Effixam Pro. It is also in Effixam Pro, under Computers &gt;
+            <strong>Get the phone app...</strong></p>
+          <div class="actions">
+            <a class="pill primary" href="https://github.com/effixam/effixam.github.io/releases/download/v2027.01/EffixamCompanion-2027.01.apk">Download the app (APK, 498 KB)</a>
+            <a class="pill outline" href="https://github.com/effixam/effixam.github.io/releases/download/v2027.01/Effixam-Companion-Jenga-User-Manual.pdf">User manual (PDF, 599 KB)</a>
+          </div>
+        </article>
+        <article class="app">
+          <img src="assets/logo.svg" alt="" width="64" height="64">
+          <h3>Effixam Family</h3>
+          <p class="for">For parents and guardians. Android phones. Free.</p>
+          <p>Once the school offers it, a guardian links each child with the one-time code the
+            school prints, then sees the child's marks, results, report cards and timetables as
+            the school publishes them, and writes to the staff the school allows.</p>
+          <div class="actions">
+            <a class="pill primary" href="https://github.com/effixam/effixam.github.io/releases/download/v2027.01/EffixamFamily-2027.01.apk">Download the app (APK, 432 KB)</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="installing">
     <div class="wrap">
-      <div class="head"><h2>Installing</h2></div>
+      <div class="head"><h2>Installing</h2>
+        <p>On a Windows computer: Effixam Pro, or the Effixam Hive the same way.</p></div>
       <ol class="steps">
-        <li>Download the ZIP file above (<strong>Download Effixam Pro D+</strong>).</li>
+        <li>Download the ZIP file above (<strong>Download Effixam Pro Jenga</strong>).</li>
         <li>Right-click the downloaded file, choose <strong>Properties</strong>, tick
           <strong>Unblock</strong> and press <strong>OK</strong>. This stops Windows warning
           about the setup program later.</li>
         <li>Right-click the file again and choose <strong>Extract All...</strong>. Open the
           folder it makes.</li>
-        <li>Read <strong>Effixam Pro D+ User Manual.pdf</strong>, chapter 2, "Installing and
-          activating", then double-click <strong>EffixamPro-Setup-2026.12.exe</strong> and
+        <li>Read <strong>Effixam Pro Jenga User Manual.pdf</strong>, chapter 2, "Installing and
+          activating", then double-click <strong>EffixamPro-Setup-2027.01.exe</strong> and
           follow it.</li>
       </ol>
       <p class="note">If Windows shows <strong>Windows protected your PC</strong>, choose
         <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+      <div class="head" style="margin:44px 0 18px"><p>On an Android phone: the Effixam Companion or Effixam Family.</p></div>
+      <ol class="steps three">
+        <li>Open this page on the phone itself and press the app's <strong>Download the
+          app</strong>.</li>
+        <li>Open the downloaded file. If the phone asks, allow your browser to
+          <strong>install unknown apps</strong>, then go back and press
+          <strong>Install</strong>.</li>
+        <li>Open the app. The Companion pairs with the school's Effixam Pro, as its user
+          manual shows; Family asks for the code the school gave you.</li>
+      </ol>
     </div>
   </section>
 
@@ -269,18 +353,20 @@
             <li>A computer with <strong>Windows 10 or Windows 11</strong> (64-bit), a screen of at
               least 1366 &times; 768, and about 300 MB of free disk space.</li>
             <li>The school's <strong>licence file</strong> (it ends in <code>.efxl</code>) and the
-              <strong>activation PIN</strong>, both from Effixam Pro. For a school's own licence, the
+              <strong>activation PIN</strong>, both from Ruach Innovations. For a school's own licence, the
               PIN is given only to the Examination Officer named in the licence, and never sent with
               the licence file.</li>
+            <li>The Effixam Hive, the Companion and Family need no licence.</li>
           </ul>
-          <p class="note">No licence yet? Contact Effixam Pro on
+          <p class="note">No licence yet? Contact Ruach Innovations on
             <a href="https://wa.me/265882198202">WhatsApp: +265 882 198 202</a>, or by email at
             <a href="mailto:support@ruachinnovation.com">support@ruachinnovation.com</a>.</p>
         </div>
         <div class="card">
           <h3>Prices and how to pay</h3>
-          <p>A school pays for each student, per term or per year. The prices, how Effixam Pro
-            works out the bill (<strong>Licence &gt; Make a bill...</strong>) and how to pay are in
+          <p>A school pays for Effixam Pro for each student, per term or per year. The prices,
+            how Effixam Pro works out the bill (<strong>Licence &gt; Make a bill...</strong>) and
+            how to pay are in
             <a href="downloads/Effixam-Pro-prices-and-payment.pdf">Effixam Pro prices and payment
             (PDF)</a>.</p>
         </div>
@@ -293,26 +379,35 @@
       <div class="head"><h2>What Effixam Pro does</h2></div>
       <div class="features">
         <div class="feature"><div class="dot"></div><h3>No internet needed</h3>
-          <p>Everything works on the school's own computer, and nothing is sent over the internet.</p></div>
+          <p>Everything works on the school's own computer. The Cloud is there only for schools that turn it on.</p></div>
         <div class="feature"><div class="dot"></div><h3>No worries about power cuts</h3>
           <p>Effixam Pro saves every entry as you type it, so a power cut loses nothing already typed.</p></div>
-        <div class="feature"><div class="dot"></div><h3>Compliance with Ministry and MANEB standards</h3>
-          <p>End of Term exams, with Mid Term exams and tests as continuous assessment, weighted by
-            the Ministry's rule. MANEB JCE grading for Forms 1&ndash;2 and MSCE grading for Forms 3&ndash;4.</p></div>
-        <div class="feature"><div class="dot"></div><h3>Setting up the school</h3>
-          <p>Staff, classes and subjects, teachers, and students, one at a time or many at once from
-            the school's Excel list.</p></div>
-        <div class="feature"><div class="dot"></div><h3>Entering marks three ways</h3>
-          <p>On the computer, on Excel mark sheets, or from phones over the school's own Wi-Fi or hotspot.</p></div>
-        <div class="feature"><div class="dot"></div><h3>Result Sheets</h3>
-          <p>For every class and Form, with positions and grades.</p></div>
-        <div class="feature"><div class="dot"></div><h3>Filling in the Excel templates</h3>
-          <p>That Division, District and Cluster offices send, without copying marks by hand.</p></div>
-        <div class="feature"><div class="dot"></div><h3>Report cards for every exam set and every term</h3>
-          <p>Remarks from the Form Teacher and the Head Teacher, approved by the Head Teacher, then printed.</p></div>
         <div class="feature"><div class="dot"></div><h3>Safe and private</h3>
-          <p>Each person sees only what their role allows, important actions are recorded, and
-            backups are protected with a password.</p></div>
+          <p>Each person sees only what their role allows, important actions are recorded, and backups are protected with a password.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Compliance with Ministry and MANEB standards</h3>
+          <p>End of Term exams, with Mid Term exams and tests as continuous assessment, weighted by the Ministry's rule. MANEB JCE grading for Forms 1&ndash;2 and MSCE grading for Forms 3&ndash;4.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Setting up the school</h3>
+          <p>Staff, classes and subjects, teachers, and students, one at a time or many at once from the school's Excel list.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Entering marks four ways</h3>
+          <p>On the computer, on Excel mark sheets, from phones over the school's own Wi-Fi or hotspot, or on the Effixam Companion.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Result Sheets and Analysis</h3>
+          <p>Result Sheets for every class and Form, with positions and grades. Analysis of subjects, classes, grades and aggregates, girls and boys, as a PDF and in Excel.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Report cards for every exam set and every term</h3>
+          <p>Remarks from the Form Teacher and the Head Teacher, approved by the Head Teacher, then printed, with days absent and books not returned.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Scholastic Record Forms</h3>
+          <p>The Ministry's Scholastic Record Form filled in: particulars, the Form Teacher's comments and four years of marks. New in Jenga.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Filling in the Excel templates</h3>
+          <p>That Division, District and Cluster offices send, without copying marks by hand. Offices on the Effixam Hive ask for results and receive them sealed.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Timetabling</h3>
+          <p>The school's week, rooms, option blocks and teachers' limits: Effixam Pro makes the timetable, which can be adjusted by hand and printed. New in Jenga, with every licence.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Class attendance</h3>
+          <p>A daily register on the computer, the Companion or the Web Interface, with follow-up, statistics and, for guardians who agree, SMS. New in Jenga.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Discipline</h3>
+          <p>Incidents, commendations and referrals, the hearing, the letters and the registers, as the Ministry's discipline procedure asks. New in Jenga.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Library reports</h3>
+          <p>For libraries on Koha: each student's loans, a class or the school together, and the books not returned. New in Jenga.</p></div>
+        <div class="feature"><div class="dot"></div><h3>Messages</h3>
+          <p>Staff write to each other or to groups, in Effixam Pro and on the Companion, and guardians on Effixam Family write to the staff the school allows. New in Jenga.</p></div>
       </div>
     </div>
   </section>
@@ -324,26 +419,26 @@
           (<strong>Download the update</strong>). The Examination Officer installs it, on the
           main computer first.</p></div>
       <div class="panel">
-        <p class="note" style="margin-top:0"><strong>Back up the school's data first.</strong> Effixam Pro 2026.11.0
-          does not offer a backup as it updates: choose <strong>Data &gt; Back up now...</strong>
-          and save the backup to a USB stick.</p>
+        <p class="note" style="margin-top:0"><strong>Back up the school's data first:</strong>
+          choose <strong>Data &gt; Back up now...</strong> and save the backup to a USB stick.</p>
         <ol class="steps five">
           <li>Right-click the downloaded file and choose <strong>Extract All...</strong>. Open the
             folder it makes.</li>
           <li>Sign in to Effixam Pro as the <strong>Examination Officer</strong>.</li>
           <li>Choose <strong>Help &gt; Install update...</strong> and choose
-            <strong>EffixamPro-2026.12.efxu</strong>.</li>
+            <strong>EffixamPro-2027.01.efxu</strong>.</li>
           <li>Effixam Pro checks the file, then shows the new version, its date and what is new.
             Press <strong>Install and close Effixam Pro</strong>. Everyone's work is saved, and
             everyone on this computer is signed out.</li>
           <li>Wait a few minutes while it installs. Effixam Pro then opens again by itself. Sign
             in: <strong>What's new</strong> appears, and <strong>Help &gt; About</strong> shows
-            2026.12.</li>
+            2027.01.</li>
         </ol>
         <p style="margin:0">Then update the school's other computers, if it has any. The Examination Officer does
           not sign in on those, so close Effixam Pro there and run the setup program instead
-          (<strong>Download Effixam Pro D+</strong>, as in Installing); the data on that computer
-          is kept. Chapter 17 of the user manual, "Updating Effixam Pro", has the details.</p>
+          (<strong>Download Effixam Pro Jenga</strong>, as in Installing); the data on that computer
+          is kept. Teachers then update the Effixam Companion on their phones, as its user
+          manual shows. Chapter 17 of the user manual, "Updating Effixam Pro", has the details.</p>
       </div>
     </div>
   </section>
@@ -351,19 +446,33 @@
   <section class="block" id="checking">
     <div class="wrap">
       <div class="head"><h2>Checking the download</h2>
-        <p>Optional. To be sure the file is the real one and arrived complete, open
+        <p>Optional. To be sure a file is the real one and arrived complete, open
           PowerShell in the folder with the file and run <code>Get-FileHash</code> with the
-          file's name, for example <code>Get-FileHash EffixamPro-2026.12.zip</code>. The result
+          file's name, for example <code>Get-FileHash EffixamPro-2027.01.zip</code>. The result
           must match:</p></div>
       <table>
-        <tr><th>EffixamPro-2026.12.zip<br><span class="muted">49,764,298 bytes</span></th>
-          <td><code>770a4dda311c528a36f527e67266a78016550c5c203caf35d941d8a690e4af4f</code></td></tr>
-        <tr><th>EffixamPro-Setup-2026.12.exe<br><span class="muted">inside the ZIP, 44,546,829 bytes</span></th>
-          <td><code>b6ddceb213a27a183e9af6ba3498fda832b1317506db599f8ed876c3d8146ce8</code></td></tr>
-        <tr><th>EffixamPro-Update-2026.12.zip<br><span class="muted">49,767,668 bytes</span></th>
-          <td><code>6d85009cf9338f138c60e16d980ae0bcafeb59f418c176301127de9382f5d0f1</code></td></tr>
-        <tr><th>EffixamPro-2026.12.efxu<br><span class="muted">inside the update ZIP, 44,554,104 bytes</span></th>
-          <td><code>039818c7f01c70291bf3bf65fe7902405758915c2fdc5cd43093dae0388a2fbf</code></td></tr>
+        <tr><th>EffixamPro-2027.01.zip<br><span class="muted">57,755,142 bytes</span></th>
+          <td><code>bbd1cdf07364528869eeb85c960b8376b87362d0922d8e42367ac17d7c9c8c03</code></td></tr>
+        <tr><th>EffixamPro-Setup-2027.01.exe<br><span class="muted">inside the ZIP, 49,497,609 bytes</span></th>
+          <td><code>8762fec1c024eb680316464f35cbe21f9a602b8e9a6ff00b2e79a9116bbe728e</code></td></tr>
+        <tr><th>EffixamPro-Update-2027.01.zip<br><span class="muted">57,759,417 bytes</span></th>
+          <td><code>3a7155474185b899a8f27c064bd7547e7392f3fe8e50cc123892f87d852d17eb</code></td></tr>
+        <tr><th>EffixamPro-2027.01.efxu<br><span class="muted">inside the ZIP, 49,507,029 bytes</span></th>
+          <td><code>26f2afd2806d1b3ed6d20462a6bc0ba0ec5fa8155f0f0719d50a0750b5f8ede2</code></td></tr>
+        <tr><th>EffixamHive-2027.01.zip<br><span class="muted">40,876,664 bytes</span></th>
+          <td><code>cdc9713d5547832a36fa5a1423609ade1eb0d3298a6811952ecf225f9b359351</code></td></tr>
+        <tr><th>EffixamHive-Setup-2027.01.exe<br><span class="muted">inside the ZIP, 40,070,007 bytes</span></th>
+          <td><code>12c5d2afd49b99fd64014cfb026fdc84ef5fbd23fbf843a39f90fddaeee54d4c</code></td></tr>
+        <tr><th>EffixamCompanion-2027.01.apk<br><span class="muted">509,470 bytes</span></th>
+          <td><code>62998613a68f67d8640bd7bfa5c1494cac799f11c7ebe1590fe15aeb74010cac</code></td></tr>
+        <tr><th>EffixamFamily-2027.01.apk<br><span class="muted">442,597 bytes</span></th>
+          <td><code>f07243937ff09733e1cf678f57f745c3722c44ecb7251ceca1414e88560d92a9</code></td></tr>
+        <tr><th>Effixam-Pro-Jenga-User-Manual.pdf<br><span class="muted">11,569,711 bytes</span></th>
+          <td><code>adbc6b27922213a0b4113769201b8e21da4246be12d339687750a0b87a9c5432</code></td></tr>
+        <tr><th>Effixam-Hive-User-Manual.pdf<br><span class="muted">1,977,769 bytes</span></th>
+          <td><code>2068ed75d9d3f6973bec1f97913f7d51ca2785d824fc731f4659b7c8a2df6f28</code></td></tr>
+        <tr><th>Effixam-Companion-Jenga-User-Manual.pdf<br><span class="muted">613,550 bytes</span></th>
+          <td><code>ac4ce9ddb3602cdd98e4cc8adedb719a8f793186a92318e18bac9ab797dfbd64</code></td></tr>
       </table>
     </div>
   </section>
@@ -372,9 +481,9 @@
     <div class="wrap">
       <div class="contact">
         <h2>Help</h2>
-        <p>Contact Effixam Pro support on WhatsApp: +265 882 198 202, or by email at
-          support@ruachinnovation.com. Have your school's
-          name and ID ready, and the version of Effixam Pro (Help &gt; About).</p>
+        <p>Contact Ruach Innovations on WhatsApp: +265 882 198 202, or by email at
+          support@ruachinnovation.com. Have your school's or office's
+          name ready, and the version of the app (Help &gt; About).</p>
         <a class="pill" href="https://wa.me/265882198202">WhatsApp: +265 882 198 202</a>
         <a class="pill" href="mailto:support@ruachinnovation.com">Email support@ruachinnovation.com</a>
       </div>
@@ -392,9 +501,9 @@
       <div>
         <h4>Apps</h4>
         <ul><li><a href="./">Effixam Pro</a></li>
-          <li>Effixam Hive</li>
-          <li>Effixam Companion</li>
-          <li>Effixam Family</li></ul>
+          <li><a href="#apps">Effixam Hive</a></li>
+          <li><a href="#apps">Effixam Companion</a></li>
+          <li><a href="#apps">Effixam Family</a></li></ul>
       </div>
       <div>
         <h4>Contact</h4>
@@ -402,7 +511,7 @@
           <li><a href="mailto:support@ruachinnovation.com">support@ruachinnovation.com</a></li></ul>
       </div>
     </div>
-    <div class="legal">&copy; 2026 Ruach Innovations. Effixam Pro is a product of Ruach Innovations.</div>
+    <div class="legal">&copy; 2026 Ruach Innovations. Effixam Pro, Effixam Hive, the Effixam Companion and Effixam Family are products of Ruach Innovations.</div>
   </div>
 </footer>
 
